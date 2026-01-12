@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flash Pay | Digital Finance Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Inter',sans-serif;
+  background:
+    radial-gradient(circle at top left,#e0f2fe,transparent 40%),
+    radial-gradient(circle at bottom right,#fce7f3,transparent 40%),
+    linear-gradient(180deg,#f8fafc,#eef2ff);
+  color:#1f2937;
+}
+
+/* SPLASH */
+#splash{
+  position:fixed; inset:0;
+  background:linear-gradient(135deg,#93c5fd,#f9a8d4);
+  display:flex;align-items:center;justify-content:center;
+  z-index:999;
+  animation:fade 1s forwards;
+  animation-delay:2.5s;
+}
+#splash h1{font-size:52px;font-weight:800;color:#1e3a8a}
+@keyframes fade{to{opacity:0;visibility:hidden}}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;width:260px;height:100vh;
+  background:rgba(255,255,255,0.65);
+  backdrop-filter:blur(18px);
+  padding:30px 22px;
+}
+.logo{font-size:26px;font-weight:800;color:#1e40af;margin-bottom:30px}
+.nav a{
+  display:block;margin:12px 0;
+  color:#6b7280;cursor:pointer
+}
+.nav a.active,.nav a:hover{color:#1e40af;font-weight:600}
+
+/* MAIN */
+.main{margin-left:260px;padding:40px}
+.section{display:none}
+.section.active{display:block}
+.card{
+  background:rgba(255,255,255,0.85);
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 18px 40px rgba(0,0,0,0.08);
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:24px;
+}
+.stat{font-size:32px;font-weight:800;color:#1e40af}
+.label{color:#6b7280}
+.bar{
+  height:12px;border-radius:8px;
+  background:linear-gradient(90deg,#60a5fa,#f472b6);
+  margin:8px 0;
+}
+.pie{
+  width:160px;height:160px;border-radius:50%;
+  background:conic-gradient(
+    #60a5fa 0 35%,
+    #34d399 35% 60%,
+    #fbbf24 60% 80%,
+    #f87171 80% 100%
+  );
+  margin:auto;
+}
+.btn{
+  margin-top:10px;
+  padding:10px 16px;
+  background:#4f8cff;
+  color:white;border:none;border-radius:14px;
+  cursor:pointer;
+}
+input,select{
+  width:100%;padding:8px;margin-top:6px;
+  border-radius:8px;border:1px solid #cbd5f5;
+}
+.footer{margin-top:40px;text-align:center;color:#6b7280}
+</style>
+</head>
+
+<body>
+
+<div id="splash"><h1>Flash Pay</h1></div>
+
+<div class="sidebar">
+  <div class="logo">Flash Pay</div>
+  <div class="nav">
+    <a class="active" onclick="show('home',this)">Home</a>
+    <a onclick="show('growth',this)">Growth</a>
+    <a onclick="show('risk',this)">Risk</a>
+    <a onclick="show('sip',this)">Investments</a>
+    <a onclick="show('users',this)">Profile</a>
+    <a onclick="show('loans',this)">Loans</a>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div id="home" class="section active">
+<h1>Platform Overview</h1><br>
+<div class="grid">
+  <div class="card"><div class="stat">₹42.8L</div><div class="label">Assets Managed</div></div>
+  <div class="card"><div class="stat">₹9.6L</div><div class="label">Daily Transactions</div></div>
+  <div class="card"><div class="stat">14,820</div><div class="label">Active Users</div></div>
+  <div class="card"><div class="stat">99.99%</div><div class="label">System Uptime</div></div>
+
+  <div class="card">
+    <h3>Transaction Trend (This Week)</h3>
+    Mon<div class="bar" style="width:65%"></div>
+    Tue<div class="bar" style="width:72%"></div>
+    Wed<div class="bar" style="width:80%"></div>
+    Thu<div class="bar" style="width:90%"></div>
+  </div>
+
+  <div class="card">
+    <h3>AI System Status</h3>
+    Fraud Detection: Active<br>
+    Risk Level: Low<br>
+    Auto Monitoring: Enabled
+  </div>
+</div>
+</div>
+
+<!-- GROWTH -->
+<div id="growth" class="section">
+<h1>Financial & User Growth</h1><br>
+<div class="grid">
+  <div class="card">
+    <h3>Revenue Growth (₹)</h3>
+    2022 – ₹8L<div class="bar" style="width:35%"></div>
+    2023 – ₹15L<div class="bar" style="width:55%"></div>
+    2024 – ₹28L<div class="bar" style="width:75%"></div>
+    2025 – ₹42L<div class="bar" style="width:95%"></div>
+  </div>
+
+  <div class="card">
+    <h3>User Growth</h3>
+    2022 – 3,200<br>
+    2023 – 6,800<br>
+    2024 – 11,400<br>
+    2025 – 18,240
+  </div>
+
+  <div class="card">
+    <h3>Key Metrics</h3>
+    CAGR: 38%<br>
+    Retention: 68%<br>
+    Monthly Growth: +21%
+  </div>
+</div>
+</div>
+
+<!-- RISK -->
+<div id="risk" class="section">
+<h1>Customer Risk Management</h1><br>
+<div class="grid">
+  <div class="card">
+    <div class="pie"></div><br>
+    Reduced Risks Distribution
+  </div>
+
+  <div class="card">
+    <h3>Customer Risks Addressed</h3>
+    • Fraud & Scam Risk – AI Detection<br>
+    • Payment Failure – Instant Refunds<br>
+    • Data Privacy – Encryption<br>
+    • Trust Issues – Transparent Logs
+  </div>
+
+  <div class="card">
+    <h3>Risk Reduction Impact</h3>
+    Fraud Complaints ↓ 62%<br>
+    Failed Tx ↓ 48%<br>
+    Trust Score ↑ 41%
+  </div>
+</div>
+</div>
+
+<!-- SIP -->
+<div id="sip" class="section">
+<h1>Investments & SIPs</h1><br>
+<div class="grid">
+  <div class="card">
+    <h3>Equity SIP</h3>
+    Monthly Amount
+    <input type="range" min="1000" max="20000">
+    Risk: High • Returns: 14–16%
+    <button class="btn">Start SIP</button>
+  </div>
+
+  <div class="card">
+    <h3>Balanced SIP</h3>
+    Monthly Amount
+    <input type="range" min="1000" max="15000">
+    Risk: Medium • Returns: 10–12%
+    <button class="btn">Start SIP</button>
+  </div>
+
+  <div class="card">
+    <h3>Debt SIP</h3>
+    Monthly Amount
+    <input type="range" min="500" max="10000">
+    Risk: Low • Returns: 7–8%
+    <button class="btn">Start SIP</button>
+  </div>
+</div>
+</div>
+
+<!-- USERS -->
+<div id="users" class="section">
+<h1>User Profile</h1><br>
+<div class="card">
+<form>
+  <label>Name</label>
+  <input type="text" value="Govind Jaju">
+  <label>Email</label>
+  <input type="email" value="user@flashpay.com">
+  <label>Phone</label>
+  <input type="text" value="+91 XXXXXXXXXX">
+  <label>Address</label>
+  <input type="text" value="Assam, India">
+  <button class="btn">Update Profile</button>
+</form>
+</div>
+</div>
+
+<!-- LOANS -->
+<div id="loans" class="section">
+<h1>Loan Products</h1><br>
+<div class="grid">
+  <div class="card">
+    <h3>Gold Loan</h3>
+    Amount: ₹50k – ₹5L<br>
+    Interest: 9.5%<br>
+    <button class="btn">Apply</button>
+  </div>
+
+  <div class="card">
+    <h3>Home Loan</h3>
+    Amount: ₹5L – ₹50L<br>
+    Interest: 8.2%<br>
+    <button class="btn">Apply</button>
+  </div>
+
+  <div class="card">
+    <h3>Personal Loan</h3>
+    Amount: ₹25k – ₹10L<br>
+    Interest: 11.5%<br>
+    <button class="btn">Apply</button>
+  </div>
+
+  <div class="card">
+    <h3>Education Loan</h3>
+    Amount: ₹1L – ₹20L<br>
+    Interest: 7.8%<br>
+    <button class="btn">Apply</button>
+  </div>
+</div>
+</div>
+
+<div class="footer">© 2026 Flash Pay — Secure. Smart. Reliable.</div>
+
+</div>
+
+<script>
+function show(id,el){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+
+</body>
+</html>
